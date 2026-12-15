@@ -1,5 +1,14 @@
 package io.github.niclar203.kofre
 
+import androidx.compose.runtime.remember
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.MutableLongState
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.Image
+import android.graphics.BitmapFactory
 import androidx.compose.ui.res.stringResource
 
 import android.graphics.Bitmap
@@ -217,6 +226,20 @@ class ShowcaseTest {
         File("build/screenshots/showcase-$name.png").apply { parentFile!!.mkdirs() }.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
+    /**
+     * The player as it looks mid-film. VLC only runs on a phone, so the engine is given a title, a position and the playing
+     * state by hand, and one of the drawings stands in for the video frame.
+     */
+    private fun VideoEngine.pretend(title: String, positionMs: Long, durationMs: Long) {
+        fun state(name: String) = VideoEngine::class.java.getDeclaredField("$name\$delegate").apply { isAccessible = true }.get(this)
+        @Suppress("UNCHECKED_CAST")
+        (state("title") as MutableState<String>).value = title
+        @Suppress("UNCHECKED_CAST")
+        (state("isPlaying") as MutableState<Boolean>).value = true
+        (state("positionMs") as MutableLongState).longValue = positionMs
+        (state("durationMs") as MutableLongState).longValue = durationMs
+    }
+
     @Test
     fun showcase() {
         val photos = listOf(
@@ -247,6 +270,8 @@ class ShowcaseTest {
             ConvertJob(3, "/v/Beach day.mp4", ConvertTask.Compress(CompressPreset.MEDIUM), JobStatus.DONE, 1f, "/m/Beach day_720p.mp4", 120_000_000, 812_000_000),
             ConvertJob(1, "/v/Interview.mp4", ConvertTask.Audio(ConvertOptions()), JobStatus.DONE, 1f, "/m/Interview.mp3", 41_000_000),
         )
+        val engine = VideoEngine(rule.activity).apply { pretend("Beach day", 754_000, 1_934_000) }
+        val framePath = photos.first { it.name == "coast.jpg" }.path
         var page by mutableStateOf("gallery")
         var view by mutableStateOf(GalleryView())
         val tabs = listOf("gallery" to (Icons.Rounded.PhotoLibrary to R.string.tab_gallery), "files" to (Icons.Rounded.Folder to R.string.tab_files),
@@ -255,6 +280,12 @@ class ShowcaseTest {
             when (page) {
                 "playing" -> NowPlayingScreen(playing, data, SettingsData().equalizer, AudioActions(position = { 92_000 }), MusicActions()) {}
                 "archive" -> ArchiveScreen(archive, {}, {}) {}
+                "video" -> Box(Modifier.fillMaxSize().background(Color.Black)) {
+                    // Decoded here, on the main thread: elsewhere the simulated Android kills the process.
+                    val frame = remember { BitmapFactory.decodeFile(framePath).asImageBitmap() }
+                    Image(frame, null, Modifier.fillMaxWidth().aspectRatio(frame.width.toFloat() / frame.height).align(Alignment.Center), contentScale = ContentScale.Fit)
+                    Controls(engine, null, {}, true, {}, {}, {}, {}, {}, {}, {})
+                }
                 "settings" -> SettingsScreen(SettingsData(theme = mode, palette = Palette.NEON), {}, {}, {}, {}, {}, {}, {}, icon = AppIcon.NEON)
                 else -> Column {
                     Box(Modifier.weight(1f)) {
@@ -280,6 +311,11 @@ class ShowcaseTest {
         capture("gallery-light")
         mode = ThemeMode.DARK
         for (p in listOf("files", "music", "playing", "convert")) { page = p; capture(p) }
+        // The real player always uses a black theme.
+        mode = ThemeMode.BLACK
+        page = "video"
+        capture("video")
+        mode = ThemeMode.DARK
         page = "archive"
         rule.onNodeWithText("Holidays 2026").performClick()
         capture("archive")

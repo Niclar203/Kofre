@@ -33,13 +33,17 @@ Sin permiso de internet, sin anuncios, sin rastreo.
 
 ## Capturas
 
-| Galería | Archivos | Música | Reproduciendo |
-|---|---|---|---|
-| ![](docs/screenshots/gallery.png) | ![](docs/screenshots/files.png) | ![](docs/screenshots/music.png) | ![](docs/screenshots/playing.png) |
+| Galería | Reproductor de video | Archivos |
+|---|---|---|
+| ![](docs/screenshots/gallery.png) | ![](docs/screenshots/video.png) | ![](docs/screenshots/files.png) |
 
-| Dentro de un comprimido | Convertir | Iconos y temas | Modo claro |
-|---|---|---|---|
-| ![](docs/screenshots/archive.png) | ![](docs/screenshots/convert.png) | ![](docs/screenshots/icons.png) | ![](docs/screenshots/gallery-light.png) |
+| Música | Reproduciendo | Dentro de un comprimido |
+|---|---|---|
+| ![](docs/screenshots/music.png) | ![](docs/screenshots/playing.png) | ![](docs/screenshots/archive.png) |
+
+| Convertir | Iconos y temas | Modo claro |
+|---|---|---|
+| ![](docs/screenshots/convert.png) | ![](docs/screenshots/icons.png) | ![](docs/screenshots/gallery-light.png) |
 
 Las capturas las generan las pruebas (`ShowcaseTest.kt`) con datos de ejemplo inventados; las fotos son dibujos hechos para ellas.
 

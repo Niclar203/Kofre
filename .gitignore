@@ -1,0 +1,15 @@
+# Build output
+build/
+.gradle/
+.kotlin/
+*.apk
+*.aab
+# Local to each computer
+local.properties
+.idea/
+*.iml
+.DS_Store
+# The signing key: never commit it
+firma/
+*.jks
+*.keystore

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:tools="http://schemas.android.com/tools" tools:ignore="ExposedRootPath">
+    <external-path name="interna" path="." />
+    <!-- SD cards and USB drives live in /storage/XXXX-XXXX. -->
+    <root-path name="tarjeta" path="storage/" />
+    <!-- Copies of photos without location, and crash reports. The private folder is NOT here, on purpose. -->
+    <cache-path name="compartir" path="compartir/" />
+    <files-path name="errores" path="errores/" />
+</paths>

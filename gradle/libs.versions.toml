@@ -1,0 +1,47 @@
+[versions]
+agp = "9.5.1"
+kotlin = "2.5.0"
+composeBom = "2026.09.00"
+activity = "1.13.0"
+media3 = "1.11.1"
+coil = "3.6.3"
+libvlc = "3.7.8"
+ffmpegKit = "2.3.0"
+fragment = "1.9.1"
+# Opens files from any source: it is worth keeping it always up to date. 1.1.7 requires compiling with SDK 37.2.
+libarchive = "1.1.7"
+# Password-protected 7z. "xz" is the decompression almost all of them use.
+commonsCompress = "1.28.0"
+xz = "1.12"
+exif = "1.4.2"
+# Tests only: 7-Zip for desktop, which confirms that the RAR files the app decrypts are correct.
+sevenZipPc = "26.06-2.3"
+junit = "4.13.2"
+robolectric = "4.18.1"
+
+[libraries]
+compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+compose-icons = { group = "androidx.compose.material", name = "material-icons-extended" }
+compose-ui-test = { group = "androidx.compose.ui", name = "ui-test-junit4" }
+compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
+activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activity" }
+media3-session = { group = "androidx.media3", name = "media3-session", version.ref = "media3" }
+coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil" }
+coil-gif = { group = "io.coil-kt.coil3", name = "coil-gif", version.ref = "coil" }
+coil-svg = { group = "io.coil-kt.coil3", name = "coil-svg", version.ref = "coil" }
+libvlc = { group = "org.videolan.android", name = "libvlc-all", version.ref = "libvlc" }
+ffmpeg-kit = { group = "com.antonkarpenko", name = "ffmpeg-kit-audio", version.ref = "ffmpegKit" }
+libarchive = { group = "me.zhanghai.android.libarchive", name = "library", version.ref = "libarchive" }
+commons-compress = { group = "org.apache.commons", name = "commons-compress", version.ref = "commonsCompress" }
+xz = { group = "org.tukaani", name = "xz", version.ref = "xz" }
+sevenzip-pc = { group = "net.sf.sevenzipjbinding", name = "sevenzipjbinding", version.ref = "sevenZipPc" }
+sevenzip-pc-linux = { group = "net.sf.sevenzipjbinding", name = "sevenzipjbinding-linux-amd64", version.ref = "sevenZipPc" }
+fragment = { group = "androidx.fragment", name = "fragment", version.ref = "fragment" }
+exifinterface = { group = "androidx.exifinterface", name = "exifinterface", version.ref = "exif" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
